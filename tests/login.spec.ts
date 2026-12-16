@@ -1,36 +1,35 @@
 import { test, expect } from '@playwright/test';
+import { LoginPage } from '../pages/LoginPage';
+import { InventoryPage } from '../pages/InventoryPage';
 
 test.describe('Login en SauceDemo', () => {
+  let loginPage: LoginPage;
+
   test.beforeEach(async ({ page }) => {
-    await page.goto('https://www.saucedemo.com/');
+    loginPage = new LoginPage(page);
+    await loginPage.goto();
   });
 
   test('login exitoso con usuario válido', async ({ page }) => {
-    await page.getByPlaceholder('Username').fill('standard_user');
-    await page.getByPlaceholder('Password').fill('secret_sauce');
-    await page.getByRole('button', { name: 'Login' }).click();
+    const inventoryPage = new InventoryPage(page);
+
+    await loginPage.login('standard_user', 'secret_sauce');
 
     await expect(page).toHaveURL(/inventory/);
-    await expect(page.locator('.inventory_item')).toHaveCount(6);
+    await expect(inventoryPage.items).toHaveCount(6);
   });
 
-  test('login falla con contraseña incorrecta', async ({ page }) => {
-    await page.getByPlaceholder('Username').fill('standard_user');
-    await page.getByPlaceholder('Password').fill('clave_incorrecta');
-    await page.getByRole('button', { name: 'Login' }).click();
+  test('login falla con contraseña incorrecta', async () => {
+    await loginPage.login('standard_user', 'clave_incorrecta');
 
-    await expect(page.locator('[data-test="error"]')).toContainText(
+    await expect(loginPage.errorMessage).toContainText(
       'Username and password do not match'
     );
   });
 
-  test('usuario bloqueado no puede ingresar', async ({ page }) => {
-    await page.getByPlaceholder('Username').fill('locked_out_user');
-    await page.getByPlaceholder('Password').fill('secret_sauce');
-    await page.getByRole('button', { name: 'Login' }).click();
+  test('usuario bloqueado no puede ingresar', async () => {
+    await loginPage.login('locked_out_user', 'secret_sauce');
 
-    await expect(page.locator('[data-test="error"]')).toContainText(
-      'locked out'
-    );
+    await expect(loginPage.errorMessage).toContainText('locked out');
   });
 });
