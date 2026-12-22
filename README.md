@@ -30,7 +30,6 @@ The UI tests target [SauceDemo](https://www.saucedemo.com), a demo e-commerce si
 ```
 .
 ├── .github/workflows/playwright.yml   # CI pipeline
-├── docs/BUGS.md                       # Bugs found during testing
 ├── pages/                             # Page Objects
 │   ├── LoginPage.ts
 │   ├── InventoryPage.ts
