@@ -66,9 +66,6 @@ npm run report          # open the last HTML report
 
 Every push and pull request to `main` runs the suite in GitHub Actions. The HTML report is uploaded as an artifact, and screenshots, videos and traces are kept when a test fails.
 
-## Known bug documented
-
-SauceDemo allows completing a purchase with an empty cart. The issue is documented in [docs/BUGS.md](docs/BUGS.md) and covered by an expected-failure test (`test.fail`), so it will flag when the bug gets fixed.
 
 ## Author
 
